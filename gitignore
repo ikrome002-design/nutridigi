@@ -1,0 +1,456 @@
+# ==============================================================================
+# NutriDigi SaaS Web App .gitignore
+# Stack assumed from project docs: Laravel/PHP backend + Vue or React frontend,
+# modern JavaScript/TypeScript, Tailwind CSS or Bootstrap 5, MySQL/PostgreSQL,
+# Laravel Sanctum/Passport, M-Pesa Daraja, WhatsApp Business API, SMS gateway,
+# booking management, admin panel, reports, and generated nutrition-plan PDFs.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Operating system files
+# ------------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ------------------------------------------------------------------------------
+# 2. Editor, IDE, and local workspace files
+# ------------------------------------------------------------------------------
+.idea/
+.vscode/*
+!.vscode/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+.project
+.settings/
+.c9/
+.history/
+.ionide/
+.fleet/
+
+# Optional: keep shared VS Code recommendations only when intentionally added.
+!.vscode/extensions.json
+!.vscode/settings.example.json
+
+# ------------------------------------------------------------------------------
+# 3. Environment variables and local secrets
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.testing.example
+
+# Local secret dumps / generated credentials
+*.key
+*.pem
+*.p8
+*.p12
+*.pfx
+*.crt
+*.csr
+*.cer
+*.jks
+*.keystore
+*.mobileprovision
+*.orig
+*.bak
+*.backup
+*.tmp
+*.temp
+*.secret
+*.secrets
+secrets/
+.secret/
+private/
+credentials/
+.local/
+
+# Composer authentication can contain private repository tokens.
+auth.json
+
+# Cloud/service-account credentials and local API keys
+*service-account*.json
+*service_account*.json
+*credentials*.json
+*client-secret*.json
+*client_secret*.json
+*oauth*.json
+firebase-adminsdk*.json
+google-credentials.json
+google-service-account.json
+
+# NutriDigi integrations: never commit live payment, messaging, or mail credentials.
+mpesa*.json
+mpesa*.pem
+mpesa*.key
+daraja*.json
+daraja*.pem
+safaricom*.json
+safaricom*.pem
+whatsapp*.json
+twilio*.json
+africa-stalking*.json
+africastalking*.json
+sms*.json
+mailgun*.json
+sendgrid*.json
+smtp*.json
+passport-private.key
+passport-public.key
+storage/oauth-private.key
+storage/oauth-public.key
+storage/*.key
+
+# ------------------------------------------------------------------------------
+# 4. PHP / Laravel dependencies and runtime artifacts
+# ------------------------------------------------------------------------------
+/vendor/
+composer.phar
+.phpunit.result.cache
+.php_cs.cache
+.php-cs-fixer.cache
+.phpstorm.meta.php
+_ide_helper.php
+_ide_helper_models.php
+.phpactor.json
+
+# Laravel runtime/cache files generated per environment
+/bootstrap/cache/*.php
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/storage/logs/*
+/storage/debugbar/*
+/storage/clockwork/*
+/storage/app/livewire-tmp/*
+/storage/app/public/livewire-tmp/*
+
+# Keep Laravel storage folder structure trackable.
+!/storage/app/
+!/storage/app/.gitignore
+!/storage/app/public/
+!/storage/app/public/.gitignore
+!/storage/framework/
+!/storage/framework/.gitignore
+!/storage/framework/cache/
+!/storage/framework/cache/.gitignore
+!/storage/framework/cache/data/
+!/storage/framework/cache/data/.gitignore
+!/storage/framework/sessions/
+!/storage/framework/sessions/.gitignore
+!/storage/framework/testing/
+!/storage/framework/testing/.gitignore
+!/storage/framework/views/
+!/storage/framework/views/.gitignore
+!/storage/logs/
+!/storage/logs/.gitignore
+
+# Public symlink created by `php artisan storage:link`.
+/public/storage
+
+# Laravel local server / queue / scheduler artifacts
+.phpunit.cache/
+.pest.cache/
+coverage/
+.phpunit.coverage.cache
+supervisord.log
+supervisord.pid
+worker.log
+queue-worker.log
+scheduler.log
+
+# ------------------------------------------------------------------------------
+# 5. Node, TypeScript, Vite, Vue/React, Tailwind, and frontend build outputs
+# ------------------------------------------------------------------------------
+/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-store/
+.npm/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+.yarn-integrity
+
+# Laravel Vite / frontend compiled assets
+/public/build/
+/public/hot
+/public/mix-manifest.json
+/public/js/*.map
+/public/css/*.map
+*.tsbuildinfo
+vite.config.*.timestamp-*
+vite.config.*.mjs.timestamp-*
+
+# General frontend framework outputs
+/dist/
+/build/
+/.next/
+/out/
+/.nuxt/
+/.output/
+/.svelte-kit/
+/.astro/
+/.vite/
+.turbo/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+
+# Storybook and component-workbench outputs
+/storybook-static/
+.chromatic/
+
+# ------------------------------------------------------------------------------
+# 6. Databases, local persistence, search indexes, and uploaded user content
+# ------------------------------------------------------------------------------
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.sqlite-shm
+*.sqlite-wal
+database/*.sqlite
+database/*.sqlite3
+database/backups/
+database/dumps/
+database/exports/
+
+# Local database/search/cache services
+/data/
+.mysql/
+.pgdata/
+.postgres/
+.redis/
+.meilisearch/
+.typesense/
+.elastic/
+.solr/
+
+# User uploads generated by bookings, profiles, nutrition plans, invoices, reports.
+/storage/app/uploads/*
+/storage/app/public/uploads/*
+/storage/app/public/avatars/*
+/storage/app/public/profile-photos/*
+/storage/app/public/doctor-profiles/*
+/storage/app/public/doctor-documents/*
+/storage/app/public/certifications/*
+/storage/app/public/booking-attachments/*
+/storage/app/public/payment-proofs/*
+/storage/app/public/nutrition-plans/*
+/storage/app/public/meal-plans/*
+/storage/app/public/invoices/*
+/storage/app/public/receipts/*
+/storage/app/public/reports/*
+/storage/app/public/exports/*
+/storage/app/public/imports/*
+/storage/app/private/*
+/storage/app/temp/*
+/storage/app/tmp/*
+
+# Keep upload directories when placeholder .gitignore files are intentionally added.
+!/storage/app/uploads/.gitignore
+!/storage/app/public/uploads/.gitignore
+!/storage/app/public/avatars/.gitignore
+!/storage/app/public/profile-photos/.gitignore
+!/storage/app/public/doctor-profiles/.gitignore
+!/storage/app/public/doctor-documents/.gitignore
+!/storage/app/public/certifications/.gitignore
+!/storage/app/public/booking-attachments/.gitignore
+!/storage/app/public/payment-proofs/.gitignore
+!/storage/app/public/nutrition-plans/.gitignore
+!/storage/app/public/meal-plans/.gitignore
+!/storage/app/public/invoices/.gitignore
+!/storage/app/public/receipts/.gitignore
+!/storage/app/public/reports/.gitignore
+!/storage/app/public/exports/.gitignore
+!/storage/app/public/imports/.gitignore
+!/storage/app/private/.gitignore
+!/storage/app/temp/.gitignore
+!/storage/app/tmp/.gitignore
+
+# ------------------------------------------------------------------------------
+# 7. Logs, monitoring, analytics exports, audit trails, and reconciliation files
+# ------------------------------------------------------------------------------
+*.log
+/logs/
+*.pid
+*.seed
+*.pid.lock
+*.trace
+*.prof
+*.heapdump
+*.hprof
+*.har
+
+# Payment, booking, notification, and admin audit exports can contain PII.
+exports/
+reports/
+reconciliation/
+payment-reconciliation/
+mpesa-reconciliation/
+daraja-reconciliation/
+audit-logs/
+notification-logs/
+booking-exports/
+user-exports/
+analytics-exports/
+
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.ods
+*.numbers
+
+# Allow committed seed/template CSVs only when explicitly placed in tracked fixtures.
+!database/seeders/**/*.csv
+!database/factories/**/*.csv
+!tests/Fixtures/**/*.csv
+!tests/fixtures/**/*.csv
+
+# ------------------------------------------------------------------------------
+# 8. Generated documents, PDFs, media, and temporary files
+# ------------------------------------------------------------------------------
+*.pdf
+*.doc
+*.docx
+*.rtf
+*.odt
+*.ppt
+*.pptx
+
+# Keep intentional project documentation PDFs/docs in /docs if needed.
+!docs/**/*.pdf
+!docs/**/*.doc
+!docs/**/*.docx
+
+# Large local media/uploads; keep source design assets only when deliberately tracked.
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.flac
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# ------------------------------------------------------------------------------
+# 9. Testing, QA, browser automation, and coverage
+# ------------------------------------------------------------------------------
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+selenium-debug.log
+jest_html_reporters.html
+junit.xml
+phpunit.xml.bak
+
+# Browser binaries and local caches
+.cache/
+.mcache/
+.wrangler/
+.vercel/
+.netlify/
+
+# ------------------------------------------------------------------------------
+# 10. Docker, containers, local infrastructure, and deployment overrides
+# ------------------------------------------------------------------------------
+.docker/data/
+.docker/mysql/
+.docker/postgres/
+.docker/redis/
+.docker/meilisearch/
+.docker/typesense/
+docker-compose.override.yml
+docker-compose.local.yml
+compose.override.yml
+compose.local.yml
+*.local.yml
+
+# Keep canonical Docker files trackable.
+!Dockerfile
+!docker-compose.yml
+!compose.yml
+
+# ------------------------------------------------------------------------------
+# 11. Deployment artifacts and local platform files
+# ------------------------------------------------------------------------------
+.env.production
+.env.staging
+.env.preview
+.env.deploy
+.deploy/
+deploy/
+release/
+releases/
+.tmp/
+tmp/
+temp/
+.cache-loader/
+serverless/.serverless/
+.serverless/
+
+# ------------------------------------------------------------------------------
+# 12. Static analysis, language servers, and generated helper files
+# ------------------------------------------------------------------------------
+.phpstan.cache/
+.psalm/cache/
+.php-cs-fixer.dist.php.cache
+rector.php.cache
+node_repl_history
+*.snap.new
+
+# ------------------------------------------------------------------------------
+# 13. AI/coding-assistant local state
+# ------------------------------------------------------------------------------
+.cursor/
+.copilot/
+.codium/
+.continue/
+.aider*
+.openai/
+.anthropic/
+.gemini/
+.claude/
+
+# ------------------------------------------------------------------------------
+# 14. Files that should usually remain tracked for this app
+# ------------------------------------------------------------------------------
+# Do not ignore these. They improve reproducible installs and deployments.
+!composer.lock
+!package-lock.json
+!pnpm-lock.yaml
+!yarn.lock
+!bun.lockb
+
+# Keep examples, placeholders, and docs trackable.
+!.env.example
+!README.md
+!**/.gitkeep
+!**/.gitignore
+!.gitignore
