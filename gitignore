@@ -1,0 +1,396 @@
+# ------------------------------------------------------------------------------
+# Nutridigi SaaS Web App - .gitignore
+# ------------------------------------------------------------------------------
+# Purpose:
+# Keep GitHub clean and safe by excluding local dependencies, generated build
+# outputs, runtime caches, logs, user-uploaded files, database dumps, and secrets.
+#
+# Nutridigi v1.0 is a public-facing nutrition services platform with booking,
+# invoicing, M-Pesa STK Push payments, email/SMS confirmations, and a Laravel-
+# oriented backend with a modern JavaScript/TypeScript frontend.
+# ------------------------------------------------------------------------------
+
+# ------------------------------------------------------------------------------
+# 1. Environment files and secrets
+# ------------------------------------------------------------------------------
+# Never commit real credentials, API keys, database passwords, M-Pesa Daraja keys,
+# mail credentials, SMS gateway credentials, encryption keys, or production config.
+.env
+.env.*
+!.env.example
+!.env.testing.example
+!.env.local.example
+
+# Local secret/config files that may be created manually or by deployment tooling.
+*.key
+*.pem
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets/
+.secret/
+credentials/
+private/
+keys/
+
+# Common credential exports.
+auth.json
+oauth-credentials.json
+service-account.json
+google-services.json
+firebase-adminsdk*.json
+
+# M-Pesa / Safaricom Daraja local credential files.
+mpesa-credentials.json
+daraja-credentials.json
+safaricom-credentials.json
+stk-push-secrets.json
+
+# Email / SMS provider credentials.
+mail-credentials.json
+sms-credentials.json
+twilio-credentials.json
+africastalking-credentials.json
+
+# ------------------------------------------------------------------------------
+# 2. PHP / Laravel dependencies
+# ------------------------------------------------------------------------------
+/vendor/
+composer.phar
+
+# Composer caches or temporary outputs.
+.composer/
+composer-cache/
+.php-cs-fixer.cache
+.phpunit.result.cache
+.phpunit.cache/
+.phpunit-watcher.yml
+
+# Laravel Pint cache.
+.pint.cache
+
+# ------------------------------------------------------------------------------
+# 3. Laravel runtime-generated files
+# ------------------------------------------------------------------------------
+# Application caches, compiled services, routes, packages, and runtime metadata.
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+
+# Framework storage: cache, sessions, views, logs, and runtime files.
+# Keep directory placeholder .gitignore files when present.
+storage/app/*
+!storage/app/.gitignore
+storage/app/public/*
+!storage/app/public/.gitignore
+storage/framework/cache/*
+!storage/framework/cache/.gitignore
+storage/framework/cache/data/*
+!storage/framework/cache/data/.gitignore
+storage/framework/sessions/*
+!storage/framework/sessions/.gitignore
+storage/framework/testing/*
+!storage/framework/testing/.gitignore
+storage/framework/views/*
+!storage/framework/views/.gitignore
+storage/logs/*
+!storage/logs/.gitignore
+
+# Laravel generated public symlink and local hot-reload marker.
+/public/storage
+/public/hot
+
+# Laravel generated encryption keys or local certs.
+storage/*.key
+storage/*.pem
+storage/*.crt
+
+# ------------------------------------------------------------------------------
+# 4. Frontend dependencies and build artifacts
+# ------------------------------------------------------------------------------
+# Node package dependencies.
+/node_modules/
+/.pnpm-store/
+/.yarn/cache/
+/.yarn/unplugged/
+/.yarn/build-state.yml
+/.yarn/install-state.gz
+/.yarn/sdks/
+.pnp.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Vite / Laravel frontend builds.
+public/build/
+public/mix-manifest.json
+mix-manifest.json
+dist/
+build/
+.cache/
+.vite/
+.vite-cache/
+
+# TypeScript build info.
+*.tsbuildinfo
+
+# Storybook / component tooling outputs.
+storybook-static/
+
+# ------------------------------------------------------------------------------
+# 5. CSS, Tailwind, and design tooling outputs
+# ------------------------------------------------------------------------------
+# Keep source files such as resources/css/app.css tracked.
+# Ignore generated CSS only when your local workflow outputs compiled files here.
+public/css/*.map
+public/js/*.map
+*.css.map
+*.js.map
+
+# ------------------------------------------------------------------------------
+# 6. Databases, backups, dumps, and local persistence
+# ------------------------------------------------------------------------------
+# Do not commit booking records, payment references, client details, local databases,
+# production snapshots, or generated exports.
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+database/*.sqlite
+database/*.sqlite3
+database/*.db
+
+*.sql
+*.sql.gz
+*.dump
+*.backup
+*.bak
+*.bkp
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.rar
+
+backups/
+backup/
+dumps/
+database-dumps/
+exports/
+reports/
+
+# ------------------------------------------------------------------------------
+# 7. User uploads, generated invoices, receipts, and private client files
+# ------------------------------------------------------------------------------
+# Nutridigi handles bookings and payments. Generated client/payment artifacts should
+# not be committed unless they are static sample fixtures with fake data.
+uploads/
+user_uploads/
+client-files/
+client_uploads/
+booking-files/
+payment-receipts/
+receipts/
+invoices/
+generated-invoices/
+generated-receipts/
+
+# Ignore generated PDFs and spreadsheets by default to avoid committing client data.
+*.pdf
+*.xlsx
+*.xls
+*.csv
+
+# Allow explicitly curated public samples/docs when needed.
+!docs/**/*.pdf
+!docs/**/*.csv
+!samples/**/*.pdf
+!samples/**/*.csv
+!fixtures/**/*.csv
+
+# ------------------------------------------------------------------------------
+# 8. Logs and runtime diagnostics
+# ------------------------------------------------------------------------------
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+debug.log
+error.log
+laravel.log
+
+# ------------------------------------------------------------------------------
+# 9. Testing and coverage outputs
+# ------------------------------------------------------------------------------
+coverage/
+.nyc_output/
+test-results/
+tests/_output/
+tests/coverage/
+coverage-html/
+htmlcov/
+.clover
+clover.xml
+junit.xml
+junit-report.xml
+
+# Pest / PHPUnit / test runtime files.
+.phpunit.result.cache
+.phpunit.cache/
+.pest-cache/
+
+# Cypress / Playwright outputs.
+cypress/videos/
+cypress/screenshots/
+playwright-report/
+blob-report/
+test-results/
+
+# ------------------------------------------------------------------------------
+# 10. Static analysis, quality tooling, and local caches
+# ------------------------------------------------------------------------------
+.phpstan.cache
+.phpstan.result-cache
+.psalm/
+.psalm/cache/
+rector.php.cache
+eslintcache
+.eslintcache
+stylelintcache
+.stylelintcache
+
+# ------------------------------------------------------------------------------
+# 11. IDEs and editors
+# ------------------------------------------------------------------------------
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+*.sublime-project
+*.sublime-workspace
+.project
+.settings/
+.classpath
+.history/
+
+# Vim / Emacs / editor temp files.
+*.swp
+*.swo
+*~
+.#*
+\#*#
+*.orig
+*.rej
+
+# ------------------------------------------------------------------------------
+# 12. Operating system files
+# ------------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ------------------------------------------------------------------------------
+# 13. Docker, containers, and local infrastructure
+# ------------------------------------------------------------------------------
+# Keep canonical Dockerfiles and compose templates tracked.
+# Ignore developer-specific override files and runtime volumes.
+docker-compose.override.yml
+docker-compose.local.yml
+docker-compose.*.local.yml
+.docker/
+docker-data/
+docker-volumes/
+mysql-data/
+postgres-data/
+redis-data/
+minio-data/
+
+# ------------------------------------------------------------------------------
+# 14. Deployment and serverless artifacts
+# ------------------------------------------------------------------------------
+.serverless/
+.vercel/
+.netlify/
+.wrangler/
+.turbo/
+.next/
+.nuxt/
+.output/
+
+# Env files generated by hosting providers.
+.vercel.env
+.netlify.env
+
+# ------------------------------------------------------------------------------
+# 15. Local SSL certificates and tunneling tools
+# ------------------------------------------------------------------------------
+# Useful during M-Pesa webhook/callback development, but should not be committed.
+certs/
+ssl/
+*.localhost.pem
+*.localhost-key.pem
+ngrok
+ngrok.yml
+.localtunnel/
+cloudflared/
+
+# ------------------------------------------------------------------------------
+# 16. Queue, scheduler, and worker runtime files
+# ------------------------------------------------------------------------------
+supervisord.log
+supervisord.pid
+worker.log
+queue.log
+horizon.log
+
+# ------------------------------------------------------------------------------
+# 17. Temporary files
+# ------------------------------------------------------------------------------
+tmp/
+temp/
+.tmp/
+*.tmp
+*.temp
+*.cache
+
+# ------------------------------------------------------------------------------
+# 18. Generated API docs and local documentation builds
+# ------------------------------------------------------------------------------
+# Keep source documentation tracked. Ignore generated site/build outputs.
+docs/.vitepress/dist/
+docs/.vuepress/dist/
+docs/build/
+docs/site/
+apidocs/
+api-docs-build/
+
+# ------------------------------------------------------------------------------
+# 19. Security scan outputs
+# ------------------------------------------------------------------------------
+dependency-check-report.*
+trivy-results.*
+snyk-report.*
+semgrep-results.*
+security-report.*
+
+# ------------------------------------------------------------------------------
+# 20. Optional: local-only notes
+# ------------------------------------------------------------------------------
+# Keep private implementation notes out of the public repository.
+NOTES.local.md
+TODO.local.md
+*.local.md
